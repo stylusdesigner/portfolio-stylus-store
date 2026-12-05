@@ -43,16 +43,16 @@ header{position:sticky;top:0;z-index:20;background:rgba(5,5,5,.88);backdrop-filt
 .top{padding:64px 0 36px;text-align:center}
 .eyebrow{font:italic 800 .95rem Burbank,Impact,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin-bottom:14px}
 h1{font-size:clamp(3.2rem,10vw,6.8rem);text-shadow:0 0 50px rgba(255,10,10,.35)}
-h1 b,h2 b{color:var(--red);display:block}
+h1 b{color:var(--red);display:block}
+h2 b{color:var(--red)}
 .lead{color:var(--mute);margin:20px auto 30px;max-width:30em;font-size:1.12rem}
 /* seções */
 .cat{padding:60px 0 0}
 .head{margin-bottom:28px}
-h2{font-size:clamp(2.4rem,7vw,4.2rem);text-shadow:0 0 40px rgba(255,10,10,.25)}
+h2{font-size:clamp(2.6rem,9vw,5.4rem);white-space:nowrap;text-shadow:0 0 40px rgba(255,10,10,.25)}
 .head p{color:var(--mute);margin-top:14px;max-width:36em;font-size:1.08rem}
-.more{text-align:center;padding:34px 0 60px;position:relative}
-.more::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,10,10,.7),transparent)}
-.more .btn{font-size:1rem;padding:13px 26px}
+.cat>.w{padding-bottom:60px;position:relative}
+.cat>.w::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,10,10,.7),transparent)}
 /* cartões */
 .it{display:block;width:100%;padding:0;background:var(--panel);border:1px solid var(--line);color:inherit;font:inherit;cursor:zoom-in;transition:border-color .2s,box-shadow .2s,transform .2s}
 .it:hover{border-color:var(--red);box-shadow:0 0 30px rgba(255,10,10,.4);transform:translateY(-2px)}
@@ -75,7 +75,7 @@ h2{font-size:clamp(2.4rem,7vw,4.2rem);text-shadow:0 0 40px rgba(255,10,10,.25)}
 }
 /* final */
 .final{text-align:center;padding:90px 0 100px;background:radial-gradient(ellipse at center,rgba(255,10,10,.30),transparent 65%)}
-.final h2{margin-bottom:14px;font-size:clamp(2.6rem,8vw,5.5rem)}
+.final h2{margin-bottom:14px;font-size:clamp(2.6rem,9vw,5.8rem)}
 .final p{color:var(--mute);margin:0 auto 30px;max-width:28em}
 footer{padding:24px 0;text-align:center;color:var(--mute);font-size:.9rem;border-top:1px solid var(--line);background:rgba(5,5,5,.8)}
 /* ampliar */
@@ -121,10 +121,9 @@ footer{padding:24px 0;text-align:center;color:var(--mute);font-size:.9rem;border
 <button class="it " type="button"><img loading="lazy" src="img/banner-erickson.webp" width="1920" height="337" alt="Banner de YouTube Erickson Plays"></button>
 <button class="it " type="button"><img loading="lazy" src="img/banner-fatizera.webp" width="1920" height="344" alt="Banner de YouTube Fatizera"></button>
 </div>
-<div class="more"><a class="btn" href="https://wa.me/558393165761?text=Ol%C3%A1%21%20Vi%20os%20banners%20de%20YouTube%20no%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20fazer%20um%20or%C3%A7amento." target="_blank" rel="noopener">Quero meu banner</a></div>
 </div></section>
 <section class="cat" id="thumbs"><div class="w">
-<div class="head"><h2>Thumb <b>nails</b></h2><p>A thumbnail decide se o vídeo será clicado ou ignorado. Visual forte, texto grande e leitura rápida para atrair mais visualizações.</p></div>
+<div class="head"><h2>Thumb<b>nails</b></h2><p>A thumbnail decide se o vídeo será clicado ou ignorado. Visual forte, texto grande e leitura rápida para atrair mais visualizações.</p></div>
 <div class="fx half">
 <button class="it " type="button"><img loading="lazy" src="img/thumb-gta.webp" width="1280" height="720" alt="Thumbnail sobre animais lendários de GTA 6"></button>
 <button class="it " type="button"><img loading="lazy" src="img/thumb-jogadas.webp" width="1280" height="720" alt="Thumbnail Jogadas Insanas de Fortnite"></button>
@@ -132,7 +131,6 @@ footer{padding:24px 0;text-align:center;color:var(--mute);font-size:.9rem;border
 <button class="it " type="button"><img loading="lazy" src="img/thumb-highlights.webp" width="935" height="527" alt="Thumbnail Highlights #01"></button>
 <button class="it " type="button"><img loading="lazy" src="img/thumb-ff.webp" width="1280" height="720" alt="Thumbnail Xit FF 2026"></button>
 </div>
-<div class="more"><a class="btn" href="https://wa.me/558393165761?text=Ol%C3%A1%21%20Vi%20as%20thumbnails%20no%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20fazer%20um%20or%C3%A7amento." target="_blank" rel="noopener">Quero minhas thumbs</a></div>
 </div></section>
 <section class="cat" id="esports"><div class="w">
 <div class="head"><h2>Logos <b>E-Sports</b></h2><p>Sua org mais profissional. Mascotes e logos de impacto para times, canais e servidores, feitos para marcar presença nas lives, no jogo e nas redes.</p></div>
@@ -140,17 +138,15 @@ footer{padding:24px 0;text-align:center;color:var(--mute);font-size:.9rem;border
 <button class="it l t" type="button"><img loading="lazy" src="img/logo-cocota.webp" width="824" height="900" alt="Logo e-sports Cocota Revela"></button>
 <button class="it l t" type="button"><img loading="lazy" src="img/logo-xd.webp" width="900" height="699" alt="Logo e-sports XD Roleplay"></button>
 </div>
-<div class="more"><a class="btn" href="https://wa.me/558393165761?text=Ol%C3%A1%21%20Vi%20as%20logos%20e-sports%20no%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20fazer%20um%20or%C3%A7amento." target="_blank" rel="noopener">Quero minha logo e-sports</a></div>
 </div></section>
 <section class="cat" id="logos"><div class="w">
-<div class="head"><h2>Logo <b>tipos</b></h2><p>Sua empresa merece uma logo profissional. Identidade visual marcante para comércios e serviços, com mascotes que dão personalidade ao seu negócio.</p></div>
+<div class="head"><h2>Logo<b>tipos</b></h2><p>Sua empresa merece uma logo profissional. Identidade visual marcante para comércios e serviços, com mascotes que dão personalidade ao seu negócio.</p></div>
 <div class="fx quarter">
 <button class="it l t" type="button"><img loading="lazy" src="img/logo-cinerei.webp" width="896" height="660" alt="Logo e mascote CineRei"></button>
 <button class="it l t" type="button"><img loading="lazy" src="img/logo-arena.webp" width="900" height="839" alt="Logo Arena Pé na Areia"></button>
 <button class="it l t" type="button"><img loading="lazy" src="img/logo-wms.webp" width="900" height="869" alt="Logo WMS Elétrica"></button>
 <button class="it l t" type="button"><img loading="lazy" src="img/logo-vertec.webp" width="900" height="518" alt="Logo Verttec, soluções em alturas e resgates técnicos"></button>
 </div>
-<div class="more"><a class="btn" href="https://wa.me/558393165761?text=Ol%C3%A1%21%20Vi%20os%20logotipos%20no%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20fazer%20um%20or%C3%A7amento." target="_blank" rel="noopener">Quero minha logo</a></div>
 </div></section>
 <section class="cat" id="stream"><div class="w">
 <div class="head"><h2>Stream <b>Pack</b></h2><p>Suas lives mais profissionais. Um kit completo com banner, telas de início, pausa e fim, molduras de webcam e ícone, tudo combinando com a sua identidade.</p></div>
@@ -166,7 +162,6 @@ footer{padding:24px 0;text-align:center;color:var(--mute);font-size:.9rem;border
 <button class="it w2" type="button"><img loading="lazy" src="img/stream-tiktok.webp" width="720" height="1280" alt="Moldura de webcam vertical para TikTok"></button>
 <button class="it w3" type="button"><img loading="lazy" src="img/stream-icon.webp" width="800" height="800" alt="Ícone de perfil Grazi"></button>
 </div>
-<div class="more"><a class="btn" href="https://wa.me/558393165761?text=Ol%C3%A1%21%20Vi%20o%20stream%20pack%20no%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20fazer%20um%20or%C3%A7amento." target="_blank" rel="noopener">Quero meu stream pack</a></div>
 </div></section>
 <section class="cat" id="instagram"><div class="w">
 <div class="head"><h2>Estruturação <b>de Instagram</b></h2><p>Seu perfil é a vitrine do seu negócio. Foto, destaques e feed organizados para passar profissionalismo e transformar visitas em clientes.</p></div>
@@ -175,7 +170,6 @@ footer{padding:24px 0;text-align:center;color:var(--mute);font-size:.9rem;border
 <button class="it " type="button"><img loading="lazy" src="img/insta-jarbas.webp" width="805" height="1380" alt="Instagram Jarbas Construção"></button>
 <button class="it " type="button"><img loading="lazy" src="img/insta-gelago.webp" width="805" height="1380" alt="Instagram Gelago"></button>
 </div>
-<div class="more"><a class="btn" href="https://wa.me/558393165761?text=Ol%C3%A1%21%20Vi%20a%20estrutura%C3%A7%C3%A3o%20de%20Instagram%20no%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20fazer%20um%20or%C3%A7amento." target="_blank" rel="noopener">Quero renovar meu Instagram</a></div>
 </div></section>
 
 <section class="cat" id="sobre"><div class="w">
@@ -186,7 +180,6 @@ footer{padding:24px 0;text-align:center;color:var(--mute);font-size:.9rem;border
 <p>Olá! Me chamo Djonatta, mais conhecido como <strong class="r">Stylus Designer</strong>. Sou designer gráfico há <strong>mais de 5 anos</strong>, apaixonado por transformar ideias em artes visuais de impacto.</p>
 <p>Ao longo dessa trajetória, conquistei uma comunidade com <strong>mais de 20 mil inscritos no YouTube</strong> e a confiança de <strong>500+ clientes satisfeitos</strong>.</p>
 <p>Meu objetivo é unir criatividade, qualidade e profissionalismo para entregar designs que fazem a diferença!</p>
-<a class="btn" href="https://wa.me/558393165761?text=Ol%C3%A1%2C%20Djonatta%21%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20fazer%20um%20or%C3%A7amento." target="_blank" rel="noopener">Fale comigo</a>
 </div></div>
 </div></section>
 
@@ -217,5 +210,6 @@ lb.addEventListener('click',e=>{if(e.target===lb||e.target.tagName==='FIGURE')cl
 addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')close_();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
 
 </script>
+<script>function fitH(){document.querySelectorAll("h2").forEach(h=>{h.style.fontSize="";const w=h.clientWidth;if(h.scrollWidth>w)h.style.fontSize=(parseFloat(getComputedStyle(h).fontSize)*w/h.scrollWidth*.98)+"px"})}document.fonts.ready.then(fitH);addEventListener("resize",fitH);fitH()</script>
 </body>
 </html>
