@@ -259,6 +259,6 @@ addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')close_();
 
 </script>
 <script>function fitH(){document.querySelectorAll("h2").forEach(h=>{h.style.fontSize="";const w=h.clientWidth;if(h.scrollWidth>w)h.style.fontSize=(parseFloat(getComputedStyle(h).fontSize)*w/h.scrollWidth*.98)+"px"})}document.fonts.ready.then(fitH);addEventListener("resize",fitH);fitH()</script>
-<script>(()=>{const r=document.documentElement;let q=0;const u=()=>{q=0;const m=r.scrollHeight-innerHeight;r.style.setProperty("--sp",m>0?(scrollY/m).toFixed(4):0)};const on=()=>{if(!q)q=requestAnimationFrame(u)};addEventListener("scroll",on,{passive:true});addEventListener("resize",on);u()})()</script>
+<script>(()=>{const r=document.documentElement;const u=()=>{const m=r.scrollHeight-innerHeight;r.style.setProperty("--sp",m>0?Math.min(1,scrollY/m).toFixed(4):0)};addEventListener("scroll",u,{passive:true});addEventListener("resize",u);addEventListener("load",u);u()})()</script>
 </body>
 </html>
