@@ -125,6 +125,10 @@ h2 .ic{width:.8em;height:.8em;vertical-align:-.06em;margin-right:.22em;stroke-wi
 .fx.half>*{flex:0 1 calc(50% - 9px)}
 .fx.quarter>*{flex:0 1 calc(25% - 13.5px)}
 .sp1,.sp3{margin-bottom:18px}
+.proj{display:flex;align-items:center;gap:16px;font:italic 900 clamp(1.9rem,4.2vw,2.8rem)/1.05 Burbank,Impact,sans-serif;color:#fff;margin:0 0 20px;padding-right:.1em}
+.proj b{color:var(--red)}
+.proj::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--red),transparent);transform:skewX(-8deg)}
+.proj~.proj{margin-top:64px}
 .sp3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .spx{display:flex;gap:18px;align-items:center;justify-content:center}
 .spx>*{flex:var(--ar) 1 0;min-width:0}.spx .w1{--ar:1.778}.spx .w3{--ar:1}
@@ -279,6 +283,7 @@ html{scroll-behavior:auto}
 </div></section>
 <section class="cat" id="stream"><div class="w">
 <div class="head"><h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5M19.1 4.9C23 8.8 23 15.1 19.1 19"/><circle cx="12" cy="12" r="2"/></svg>Stream <b>Pack</b></h2><p>Suas lives mais profissionais. Um kit completo com banner, telas de início, pausa e fim, overlay com webcam e chat e ícone, tudo combinando com a sua identidade.</p></div>
+<h3 class="proj">Projeto <b>Fatizera</b></h3>
 <div class="sp1"><button class="it " type="button"><img decoding="async" loading="lazy" src="img/stream2-banner.webp" width="2000" height="800" alt="Banner de Twitch Fatizera"></button>
 </div>
 <div class="sp3">
@@ -289,6 +294,18 @@ html{scroll-behavior:auto}
 <div class="spx">
 <button class="it w1" type="button"><img decoding="async" loading="lazy" src="img/stream2-overlay.webp" width="1920" height="1080" alt="Overlay com webcam e chat Fatizera"></button>
 <button class="it w3" type="button"><img decoding="async" loading="lazy" src="img/sm/stream2-icon.jpg" data-full="img/stream2-icon.webp" width="2000" height="2000" alt="Ícone de perfil Fatizera"></button>
+</div>
+<h3 class="proj">Projeto <b>Zizika</b></h3>
+<div class="sp1"><button class="it " type="button"><img decoding="async" loading="lazy" src="img/stream3-banner.webp" width="2000" height="800" alt="Banner de Twitch Zizika00"></button>
+</div>
+<div class="sp3">
+<button class="it " type="button"><img decoding="async" loading="lazy" src="img/sm/stream3-inicio.jpg" data-full="img/stream3-inicio.webp" width="2000" height="1125" alt="Tela A live vai começar Zizika"></button>
+<button class="it " type="button"><img decoding="async" loading="lazy" src="img/sm/stream3-pausada.jpg" data-full="img/stream3-pausada.webp" width="2000" height="1125" alt="Tela Voltamos em instantes Zizika"></button>
+<button class="it " type="button"><img decoding="async" loading="lazy" src="img/sm/stream3-fim.jpg" data-full="img/stream3-fim.webp" width="2000" height="1125" alt="Tela Obrigado por assistir Zizika"></button>
+</div>
+<div class="spx">
+<button class="it w1" type="button"><img decoding="async" loading="lazy" src="img/stream3-overlay.webp" width="2000" height="1125" alt="Overlay com webcam Zizika00"></button>
+<button class="it w3" type="button"><img decoding="async" loading="lazy" src="img/sm/stream3-icon.jpg" data-full="img/stream3-icon.webp" width="2000" height="2000" alt="Ícone de perfil Zizika"></button>
 </div>
 </div></section>
 <section class="cat" id="instagram"><div class="w">
@@ -347,7 +364,7 @@ addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')close_();
 <script>function fitH(){document.querySelectorAll("h2").forEach(h=>{h.style.fontSize="";const w=h.clientWidth;if(h.scrollWidth>w)h.style.fontSize=(parseFloat(getComputedStyle(h).fontSize)*w/h.scrollWidth*.98)+"px"})}document.fonts.ready.then(fitH);addEventListener("resize",fitH);fitH()</script>
 <script>(()=>{const r=document.documentElement,g=document.querySelector(".bgfx");let k=0,m=1;const me=()=>{m=Math.max(1,r.scrollHeight-innerHeight)};const set=()=>{k=0;g.style.setProperty("--sp",Math.min(1,scrollY/m).toFixed(4))};const u=()=>{if(!k)k=requestAnimationFrame(set)};addEventListener("scroll",u,{passive:true});addEventListener("resize",()=>{me();u()});addEventListener("load",()=>{me();set()});me();set()})()</script>
 <script>(()=>{
-document.querySelectorAll(".head,.it,.sp3,.spx,.txt>h2,.txt>p").forEach(el=>el.classList.add("rv"));
+document.querySelectorAll(".head,.proj,.it,.sp3,.spx,.txt>h2,.txt>p").forEach(el=>el.classList.add("rv"));
 document.querySelectorAll(".fx,.sp3,.spx").forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty("--d",(i%4)*.09+"s")));
 document.querySelectorAll(".txt>*").forEach((c,i)=>c.style.setProperty("--d",i*.08+"s"));
 document.querySelectorAll(".htxt>*").forEach((c,i)=>c.style.setProperty("--d",i*.1+"s"));
