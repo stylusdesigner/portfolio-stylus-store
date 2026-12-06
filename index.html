@@ -19,11 +19,26 @@ body{text-transform:uppercase;background:var(--bg);color:var(--text);font:500 14
 body.lock{overflow:hidden}
 /* fundo: grade + luzes vermelhas */
 body::before,body::after{content:"";position:fixed;inset:0;pointer-events:none}
-body::before{z-index:-2;background:var(--bg) url(img/bg-grid.webp) center/cover no-repeat;opacity:.2}
+:root{--sp:0}
+body::before{z-index:-3;bottom:-360px;background:var(--bg) url(img/bg-grid.webp) center top/cover no-repeat;opacity:.2;translate:0 calc(var(--sp) * -360px);animation:gridGlow 7s ease-in-out infinite alternate}
 body::after{z-index:-1;background:
 radial-gradient(ellipse 50% 38% at 0% 18%,rgba(255,10,10,.34),transparent 70%),
 radial-gradient(ellipse 50% 38% at 100% 52%,rgba(255,10,10,.30),transparent 70%),
-radial-gradient(ellipse 70% 30% at 50% 102%,rgba(220,0,0,.30),transparent 70%)}
+radial-gradient(ellipse 70% 30% at 50% 102%,rgba(220,0,0,.30),transparent 70%);opacity:calc(.75 + var(--sp) * .25)}
+@keyframes gridGlow{from{opacity:.14}to{opacity:.28}}
+/* fundo animado: luzes que flutuam e seguem a rolagem */
+.bgfx{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
+.bgfx i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,10,10,.42),rgba(255,10,10,.12) 45%,transparent 70%);filter:blur(30px);will-change:transform,translate;translate:calc(var(--sp) * var(--kx,0px)) calc(var(--sp) * var(--ky))}
+.bgfx i:nth-child(1){width:52vmax;height:52vmax;left:-18vmax;top:-6vh;--ky:520px;--kx:120px;animation:orbA 17s ease-in-out infinite alternate}
+.bgfx i:nth-child(2){width:44vmax;height:44vmax;right:-16vmax;top:38vh;--ky:-640px;--kx:-160px;animation:orbB 21s ease-in-out infinite alternate}
+.bgfx i:nth-child(3){width:30vmax;height:30vmax;left:30vw;top:85vh;--ky:-900px;animation:orbC 13s ease-in-out infinite alternate;opacity:.8}
+.bgfx i:nth-child(4){width:18vmax;height:18vmax;left:62vw;top:-10vh;--ky:1100px;--kx:-220px;animation:orbA 11s ease-in-out infinite alternate-reverse;opacity:.7}
+.bgfx b{position:absolute;left:50%;top:50%;width:140vmax;height:140vmax;margin:-70vmax 0 0 -70vmax;background:repeating-conic-gradient(from 0deg,rgba(255,10,10,.07) 0 2deg,transparent 2deg 15deg);mask:radial-gradient(circle,#000 10%,transparent 62%);-webkit-mask:radial-gradient(circle,#000 10%,transparent 62%);rotate:calc(var(--sp) * 240deg);animation:spin 90s linear infinite}
+@keyframes orbA{0%{transform:translate(0,0) scale(1)}50%{transform:translate(6vw,4vh) scale(1.12)}100%{transform:translate(-3vw,9vh) scale(.92)}}
+@keyframes orbB{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-7vw,-5vh) scale(1.15)}100%{transform:translate(4vw,6vh) scale(.95)}}
+@keyframes orbC{0%{transform:translate(0,0) scale(.9)}100%{transform:translate(-10vw,-8vh) scale(1.2)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){body::before,.bgfx i,.bgfx b{animation:none;translate:none;rotate:none}}
 h1,h2,.btn,.chip{font-family:Burbank,Impact,sans-serif;font-style:italic;font-weight:900;line-height:1}
 .w{max-width:1120px;margin:0 auto;padding:0 20px}
 img{display:block;max-width:100%;height:auto}
@@ -124,6 +139,7 @@ footer{padding:24px 0;text-align:center;color:var(--mute);font-size:.78rem;borde
 </style>
 </head>
 <body>
+<div class="bgfx" aria-hidden="true"><b></b><i></i><i></i><i></i><i></i></div>
 <main id="topo">
 <div class="top"><div class="w">
 <div class="photo hero-photo"><img src="img/sobre-djonatta.webp" width="1000" height="1000" alt="Djonatta, o Stylus Designer"></div>
@@ -243,5 +259,6 @@ addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')close_();
 
 </script>
 <script>function fitH(){document.querySelectorAll("h2").forEach(h=>{h.style.fontSize="";const w=h.clientWidth;if(h.scrollWidth>w)h.style.fontSize=(parseFloat(getComputedStyle(h).fontSize)*w/h.scrollWidth*.98)+"px"})}document.fonts.ready.then(fitH);addEventListener("resize",fitH);fitH()</script>
+<script>(()=>{const r=document.documentElement;let q=0;const u=()=>{q=0;const m=r.scrollHeight-innerHeight;r.style.setProperty("--sp",m>0?(scrollY/m).toFixed(4):0)};const on=()=>{if(!q)q=requestAnimationFrame(u)};addEventListener("scroll",on,{passive:true});addEventListener("resize",on);u()})()</script>
 </body>
 </html>
