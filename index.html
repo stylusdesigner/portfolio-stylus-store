@@ -61,6 +61,10 @@ h2{font-size:clamp(2.6rem,9vw,5.4rem);white-space:nowrap;text-shadow:0 0 40px rg
 .it{display:block;width:100%;padding:0;background:var(--panel);border:1px solid var(--line);color:inherit;font:inherit;cursor:zoom-in;transition:border-color .2s,box-shadow .2s,transform .2s}
 .it:hover{border-color:var(--red);box-shadow:0 0 30px rgba(255,10,10,.4);transform:translateY(-2px)}
 .it img{width:100%}
+.fx.bn>*{flex:0 0 100%}
+.bn img{height:auto;aspect-ratio:4/1;object-fit:cover;object-position:center}
+.ig img{height:auto;aspect-ratio:1/1.9;object-fit:cover;object-position:50% 48%}
+@media(max-width:760px){.bn img{aspect-ratio:2.4/1}}
 .it.l img{aspect-ratio:1/1;object-fit:contain;padding:6px}
 .it.t{background:none;border:0;box-shadow:none}
 .it.t:hover{box-shadow:none}
@@ -119,7 +123,7 @@ footer{padding:24px 0;text-align:center;color:var(--mute);font-size:.9rem;border
 </div></div>
 <section class="cat" id="banners"><div class="w">
 <div class="head"><h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg>Banners <b>YouTube</b></h2><p>A capa é a primeira coisa que o visitante vê no seu canal. Um banner profissional passa confiança e faz a pessoa querer se inscrever.</p></div>
-<div class="fx half">
+<div class="fx bn">
 <button class="it " type="button"><img src="img/banner-leonanet.webp" width="1920" height="351" alt="Banner de YouTube LeonaNET Gameplays"></button>
 <button class="it " type="button"><img src="img/banner-cherry.webp" width="1920" height="332" alt="Banner de YouTube Cherry"></button>
 <button class="it " type="button"><img loading="lazy" src="img/banner-erickson.webp" width="1920" height="337" alt="Banner de YouTube Erickson Plays"></button>
@@ -179,10 +183,11 @@ footer{padding:24px 0;text-align:center;color:var(--mute);font-size:.9rem;border
 </div></section>
 <section class="cat" id="instagram"><div class="w">
 <div class="head"><h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>Estruturação <b>de Instagram</b></h2><p>Seu perfil é a vitrine do seu negócio. Foto, destaques e feed organizados para passar profissionalismo e transformar visitas em clientes.</p></div>
-<div class="fx third">
-<button class="it " type="button"><img loading="lazy" src="img/insta-caiotech.webp" width="805" height="1380" alt="Instagram CaioTech Repair"></button>
-<button class="it " type="button"><img loading="lazy" src="img/insta-jarbas.webp" width="805" height="1380" alt="Instagram Jarbas Construção"></button>
-<button class="it " type="button"><img loading="lazy" src="img/insta-gelago.webp" width="805" height="1380" alt="Instagram Gelago"></button>
+<div class="fx quarter ig">
+<button class="it " type="button"><img loading="lazy" src="img/insta-jarbas-2.webp" width="1080" height="1920" alt="Instagram Jarbas Construção"></button>
+<button class="it " type="button"><img loading="lazy" src="img/insta-caiotech-2.webp" width="1080" height="1920" alt="Instagram CaioTech Repair"></button>
+<button class="it " type="button"><img loading="lazy" src="img/insta-champx.webp" width="1080" height="1920" alt="Instagram CHAMPX Ads"></button>
+<button class="it " type="button"><img loading="lazy" src="img/insta-gelago-2.webp" width="1080" height="1920" alt="Instagram Gelago"></button>
 </div>
 </div></section>
 
