@@ -14,7 +14,7 @@
 :root{--bg:#050505;--panel:rgba(14,6,6,.82);--red:#ff0a0a;--text:#f4f1f1;--mute:#c9b9b9;--line:rgba(255,10,10,.28)}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:20px}
-body{background:var(--bg);color:var(--text);font:500 17px/1.55 Burbank,system-ui,sans-serif;overflow-x:hidden}
+body{text-transform:uppercase;background:var(--bg);color:var(--text);font:500 17px/1.55 Burbank,system-ui,sans-serif;overflow-x:hidden}
 body.lock{overflow:hidden}
 /* fundo: grade + luzes vermelhas */
 body::before,body::after{content:"";position:fixed;inset:0;pointer-events:none}
@@ -61,11 +61,11 @@ h2{font-size:clamp(2.6rem,9vw,5.4rem);white-space:nowrap;text-shadow:0 0 40px rg
 .it{display:block;width:100%;padding:0;background:var(--panel);border:1px solid var(--line);color:inherit;font:inherit;cursor:zoom-in;transition:border-color .2s,box-shadow .2s,transform .2s}
 .it:hover{border-color:var(--red);box-shadow:0 0 30px rgba(255,10,10,.4);transform:translateY(-2px)}
 .it img{width:100%}
-.fx.bn>*{flex:0 0 100%}
-.bn img{height:auto;aspect-ratio:4/1;object-fit:cover;object-position:center}
-.ig img{height:auto;aspect-ratio:1080/1920;object-fit:cover;object-position:50% 50%;transform:scale(1.12)}
-.ig .it{overflow:hidden}
-@media(max-width:760px){.bn img{aspect-ratio:2.9/1}}
+.ig .it{background:none;border:0;box-shadow:none}
+.ig .it:hover{border:0;box-shadow:none;transform:translateY(-4px)}
+.ig img{transition:filter .2s}
+.ig .it:hover img{filter:drop-shadow(0 0 22px rgba(255,10,10,.55))}
+@media(max-width:760px){.fx.ig>*{flex-basis:100%;max-width:340px}}
 .it.l img{aspect-ratio:1/1;object-fit:contain;padding:6px}
 .it.t{background:none;border:0;box-shadow:none}
 .it.t:hover{box-shadow:none}
@@ -107,6 +107,9 @@ footer{padding:24px 0;text-align:center;color:var(--mute);font-size:.9rem;border
 .txt strong{color:var(--text)}
 .txt strong.r{color:var(--red)}
 .txt .btn{margin-top:14px}
+.btn.insta{background:linear-gradient(45deg,#f09433,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888);box-shadow:0 0 28px rgba(220,39,67,.45)}
+.btn.insta:hover{background:linear-gradient(45deg,#f09433,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888);filter:brightness(1.1)}
+.btn .ig-i{width:1.25em;height:1.25em;flex:none}
 @media(max-width:760px){.about{grid-template-columns:1fr;gap:34px;justify-items:center;text-align:center}.photo{max-width:300px}.txt p{margin-left:auto;margin-right:auto}}
 
 .hero-photo{width:200px;margin:0 auto 28px}
@@ -124,7 +127,7 @@ footer{padding:24px 0;text-align:center;color:var(--mute);font-size:.9rem;border
 </div></div>
 <section class="cat" id="banners"><div class="w">
 <div class="head"><h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg>Banners <b>YouTube</b></h2><p>A capa é a primeira coisa que o visitante vê no seu canal. Um banner profissional passa confiança e faz a pessoa querer se inscrever.</p></div>
-<div class="fx bn">
+<div class="fx half">
 <button class="it " type="button"><img src="img/banner-leonanet.webp" width="1920" height="351" alt="Banner de YouTube LeonaNET Gameplays"></button>
 <button class="it " type="button"><img src="img/banner-cherry.webp" width="1920" height="332" alt="Banner de YouTube Cherry"></button>
 <button class="it " type="button"><img loading="lazy" src="img/banner-erickson.webp" width="1920" height="337" alt="Banner de YouTube Erickson Plays"></button>
@@ -200,6 +203,7 @@ footer{padding:24px 0;text-align:center;color:var(--mute);font-size:.9rem;border
 <p>Olá! Me chamo Djonatta, mais conhecido como <strong class="r">Stylus Designer</strong>. Sou designer gráfico há <strong>mais de 5 anos</strong>, apaixonado por transformar ideias em artes visuais de impacto.</p>
 <p>Ao longo dessa trajetória, conquistei uma comunidade com <strong>mais de 20 mil inscritos no YouTube</strong> e a confiança de <strong>500+ clientes satisfeitos</strong>.</p>
 <p>Meu objetivo é unir criatividade, qualidade e profissionalismo para entregar designs que fazem a diferença!</p>
+<a class="btn insta" href="https://www.instagram.com/djonatta_dsgn" target="_blank" rel="noopener"><svg class="ig-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>Me siga no Instagram</a>
 </div></div>
 </div></section>
 
