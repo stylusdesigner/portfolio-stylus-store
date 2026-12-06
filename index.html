@@ -19,7 +19,7 @@
 <script>document.documentElement.classList.add("js")</script>
 <style>
 @font-face{font-family:Burbank;src:url(fonts/burbank-big-condensed-bold.otf) format("opentype");font-weight:100 900;font-display:swap}
-:root{--bg:#060405;--panel:#0f0a0b;--panel2:#150d0e;--red:#ff1a1a;--red2:#ff6a3d;--text:#f6f2f2;--mute:#bfb1b1;--line:rgba(255,255,255,.08);--rline:rgba(255,26,26,.35);--grad:linear-gradient(100deg,#ff1a1a 0%,#ff4d2e 55%,#ff7a45 100%);--r:16px;--sp:0;--hh:64px}
+:root{--bg:#060405;--panel:#0f0a0b;--panel2:#150d0e;--red:#ff1a1a;--red2:#c80000;--text:#f6f2f2;--mute:#bfb1b1;--line:rgba(255,255,255,.08);--rline:rgba(255,26,26,.35);--grad:linear-gradient(100deg,#ff2a2a 0%,#ff0a0a 50%,#c40000 100%);--r:16px;--sp:0;--hh:0px}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hh) + 16px);-webkit-text-size-adjust:100%}
 body{text-transform:uppercase;background:var(--bg);color:var(--text);font:500 14px/1.65 Montserrat,system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
@@ -33,7 +33,7 @@ h1,h2,.btn,.brand,.mq,.stat b,.badge-f b{font-family:Burbank,Impact,sans-serif;f
 /* ===== fundo: grade + luzes que seguem a rolagem ===== */
 body::before,body::after{content:"";position:fixed;inset:0;pointer-events:none}
 body::before{z-index:-3;bottom:-360px;background:var(--bg) url(img/bg-grid.webp) center top/cover no-repeat;opacity:.16;translate:0 calc(var(--sp) * -360px);animation:gridGlow 7s ease-in-out infinite alternate}
-body::after{z-index:-1;background:radial-gradient(ellipse 55% 40% at 0% 15%,rgba(255,26,26,.26),transparent 70%),radial-gradient(ellipse 50% 40% at 100% 55%,rgba(255,60,30,.2),transparent 70%),radial-gradient(ellipse 80% 30% at 50% 105%,rgba(220,0,0,.26),transparent 70%);opacity:calc(.75 + var(--sp) * .25)}
+body::after{z-index:-1;background:radial-gradient(ellipse 55% 40% at 0% 15%,rgba(255,26,26,.26),transparent 70%),radial-gradient(ellipse 50% 40% at 100% 55%,rgba(255,20,20,.2),transparent 70%),radial-gradient(ellipse 80% 30% at 50% 105%,rgba(220,0,0,.26),transparent 70%);opacity:calc(.75 + var(--sp) * .25)}
 @keyframes gridGlow{from{opacity:.1}to{opacity:.22}}
 .bgfx{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
 .bgfx i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,26,26,.34),rgba(255,26,26,.1) 45%,transparent 70%);will-change:transform;translate:calc(var(--sp) * var(--kx,0px)) calc(var(--sp) * var(--ky))}
@@ -48,24 +48,9 @@ body::after{z-index:-1;background:radial-gradient(ellipse 55% 40% at 0% 15%,rgba
 @keyframes spin{to{transform:rotate(360deg)}}
 
 /* ===== topo fixo ===== */
-.hd{position:fixed;top:0;left:0;right:0;z-index:30;height:var(--hh);transition:background .3s,border-color .3s,box-shadow .3s;border-bottom:1px solid transparent}
-.hd.on{background:rgba(8,5,6,.72);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border-color:var(--line);box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.hd .w{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .brand{display:flex;align-items:center;gap:10px;font-size:1.45rem;text-decoration:none;letter-spacing:.01em}
 .brand i{width:34px;height:34px;border-radius:10px;background:var(--grad);display:grid;place-items:center;font-style:italic;font-size:1.2rem;box-shadow:0 0 18px rgba(255,26,26,.55)}
 .brand span{color:var(--red)}
-.nav{display:flex;gap:4px}
-.nav a{text-decoration:none;font-size:.7rem;font-weight:500;letter-spacing:.08em;padding:8px 12px;border-radius:999px;color:var(--mute);transition:color .2s,background .2s}
-.nav a:hover,.nav a.cur{color:#fff;background:rgba(255,26,26,.14)}
-.mb{display:none;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#fff;cursor:pointer;place-items:center}
-.mb svg{width:20px;height:20px}
-.prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--grad);transform-origin:0 50%;transform:scaleX(var(--sp));box-shadow:0 0 10px rgba(255,26,26,.8)}
-@media(max-width:1100px){
-.mb{display:grid}
-.nav{position:absolute;top:calc(var(--hh) + 8px);left:12px;right:12px;flex-direction:column;gap:2px;padding:10px;border-radius:18px;background:rgba(12,7,8,.96);border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.6);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .25s,transform .25s,visibility .25s}
-.nav.open{opacity:1;visibility:visible;transform:none}
-.nav a{font-size:.85rem;padding:13px 16px}
-}
 
 /* ===== botões ===== */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;background:var(--grad);color:#fff;text-decoration:none;padding:17px 34px;font-size:1.2rem;letter-spacing:.02em;border-radius:999px;box-shadow:0 10px 30px rgba(255,26,26,.35),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .25s,box-shadow .25s,filter .25s;position:relative;overflow:hidden;isolation:isolate}
@@ -92,7 +77,7 @@ h1 b{display:block;background:var(--grad);-webkit-background-clip:text;backgroun
 .stat b{display:block;font-size:2.1rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
 .stat span{display:block;font-size:.62rem;letter-spacing:.1em;color:var(--mute);margin-top:6px}
 .visual{position:relative;aspect-ratio:1/1;max-width:520px;width:100%;justify-self:center}
-.ring{position:absolute;inset:9%;border-radius:50%;padding:4px;background:conic-gradient(from var(--a,0deg),#ff1a1a,#ff7a45,#7a0000,#ff1a1a);animation:ringSpin 6s linear infinite;box-shadow:0 0 60px rgba(255,26,26,.45),0 0 140px rgba(255,26,26,.25)}
+.ring{position:absolute;inset:9%;border-radius:50%;padding:4px;background:conic-gradient(from var(--a,0deg),#ff1a1a,#ff5050,#7a0000,#ff1a1a);animation:ringSpin 6s linear infinite;box-shadow:0 0 60px rgba(255,26,26,.45),0 0 140px rgba(255,26,26,.25)}
 @property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
 @keyframes ringSpin{to{--a:360deg}}
 .ring .photo{width:100%;height:100%;border-radius:50%;overflow:hidden;background:#000}
@@ -163,7 +148,7 @@ h2 .ic{width:.8em;height:.8em;vertical-align:-.06em;margin-right:.22em;stroke-wi
 /* ===== final ===== */
 .final{padding:90px 0 110px}
 .final .w>.box{position:relative;text-align:center;padding:56px 24px 64px;border-radius:32px;background:radial-gradient(ellipse 70% 60% at 50% 0%,rgba(255,26,26,.28),transparent 70%),linear-gradient(180deg,#140a0b,#0b0607);border:1px solid var(--rline);box-shadow:0 30px 80px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.06);overflow:hidden}
-.final .box::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(120deg,transparent 20%,rgba(255,106,61,.8),transparent 60%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.final .box::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(120deg,transparent 20%,rgba(255,60,60,.8),transparent 60%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
 .selo{display:block;width:min(340px,78%);height:auto;margin:0 auto 18px;filter:drop-shadow(0 0 30px rgba(255,26,26,.45));animation:bob 5s ease-in-out infinite}
 .final h2{margin-bottom:16px;font-size:clamp(2.6rem,8vw,5.6rem)}
 .final p{color:#fff;margin:0 auto 30px;max-width:32em;font-size:.9rem;opacity:.9}
@@ -201,7 +186,7 @@ footer{padding:28px 0;text-align:center;color:var(--mute);font-size:.72rem;lette
 .head{text-align:left}
 }
 @media(max-width:760px){
-:root{--hh:60px;--r:14px}
+:root{--r:14px}
 .top{padding-top:calc(var(--hh) + 34px)}
 .stats{gap:10px}.stat{min-width:0;padding:14px 10px}.stat b{font-size:1.7rem}.stat span{font-size:.55rem}
 .fx{gap:14px}
@@ -230,11 +215,6 @@ body::before,.bgfx i,.bgfx b{translate:none;rotate:none}
 </head>
 <body>
 <div class="bgfx" aria-hidden="true"><b></b><i></i><i></i><i></i><i></i></div>
-<header class="hd" id="hd"><div class="w">
-<a class="brand" href="#topo" aria-label="Stylus Store, início"><i>S</i>Stylus <span>Store</span></a>
-<nav class="nav" id="nav" aria-label="Seções"><a href="#banners">Banners</a><a href="#thumbs">Thumbnails</a><a href="#posts">Flyers/Posts</a><a href="#esports">E-Sports</a><a href="#logos">Logotipos</a><a href="#stream">Stream Pack</a><a href="#instagram">Instagram</a><a href="#sobre">Sobre mim</a></nav>
-<button class="mb" id="mb" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
-</div><div class="prog"></div></header>
 <main id="topo">
 <div class="top"><div class="w hero">
 <div class="htxt">
@@ -369,12 +349,7 @@ addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')close_();
 </script>
 <script>function fitH(){document.querySelectorAll("h2").forEach(h=>{h.style.fontSize="";const w=h.clientWidth;if(h.scrollWidth>w)h.style.fontSize=(parseFloat(getComputedStyle(h).fontSize)*w/h.scrollWidth*.98)+"px"})}document.fonts.ready.then(fitH);addEventListener("resize",fitH);fitH()</script>
 <script>(()=>{const r=document.documentElement;const u=()=>{const m=r.scrollHeight-innerHeight;r.style.setProperty("--sp",m>0?Math.min(1,scrollY/m).toFixed(4):0)};addEventListener("scroll",u,{passive:true});addEventListener("resize",u);addEventListener("load",u);u()})()</script>
-<script>(()=>{const h=document.getElementById("hd"),n=document.getElementById("nav"),b=document.getElementById("mb");
-const sc=()=>h.classList.toggle("on",scrollY>20);addEventListener("scroll",sc,{passive:true});sc();
-const tg=o=>{n.classList.toggle("open",o);b.setAttribute("aria-expanded",o)};
-b.onclick=()=>tg(!n.classList.contains("open"));
-n.addEventListener("click",e=>{if(e.target.tagName==="A")tg(false)});
-addEventListener("keydown",e=>{if(e.key==="Escape")tg(false)});
+<script>(()=>{
 document.querySelectorAll(".head,.it,.sp3,.spx,.txt>h2,.txt>p").forEach(el=>el.classList.add("rv"));
 document.querySelectorAll(".fx,.sp3,.spx").forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty("--d",(i%4)*.09+"s")));
 document.querySelectorAll(".txt>*").forEach((c,i)=>c.style.setProperty("--d",i*.08+"s"));
@@ -383,9 +358,6 @@ const rv=document.querySelectorAll(".rv");
 if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion:reduce)").matches){rv.forEach(e=>e.classList.add("in"));return}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -6% 0px",threshold:.06});
 rv.forEach(e=>io.observe(e));
-const as=[...n.querySelectorAll("a")];
-const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)as.forEach(a=>a.classList.toggle("cur",a.hash==="#"+e.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
-document.querySelectorAll("section.cat").forEach(s=>io2.observe(s));
 })()</script>
 </body>
 </html>
