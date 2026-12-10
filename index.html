@@ -135,6 +135,10 @@ h2 .ic{width:.8em;height:.8em;vertical-align:-.06em;margin-right:.22em;stroke-wi
 .proj b{color:var(--red)}
 .proj::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--red),transparent);transform:skewX(-8deg)}
 .proj~.proj{margin-top:64px}
+.cat.hot{position:relative;isolation:isolate}
+.cat.hot::before{content:"";position:absolute;inset:30px 0 0;z-index:-1;background:radial-gradient(ellipse 60% 40% at 50% 0%,rgba(255,26,26,.24),transparent 70%),linear-gradient(180deg,rgba(255,26,26,.08),rgba(255,26,26,.02) 45%,transparent);border-top:1px solid var(--rline);pointer-events:none}
+.hotb{display:inline-block;vertical-align:top;margin:0 0 16px 10px;padding:5px 12px 4px;border-radius:4px;transform:skewX(-8deg);font:italic 900 1.05rem/1 Burbank,Impact,sans-serif;letter-spacing:.04em;color:var(--red);background:#fff;animation:hotp 2.2s ease-out infinite}
+@keyframes hotp{0%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}70%,100%{box-shadow:0 0 0 12px rgba(255,255,255,0)}}
 .sp3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .spx{display:flex;gap:18px;align-items:center;justify-content:center}
 .spx>*{flex:var(--ar) 1 0;min-width:0}.spx .w1{--ar:1.778}.spx .w3{--ar:1}
@@ -241,6 +245,45 @@ html{scroll-behavior:auto}
 </div>
 </div></div>
 <div class="mqo" aria-hidden="true"><div class="mqw"><div class="mq"><span>Um designer experiente, pode mudar seu projeto para melhor!</span><span>Um designer experiente, pode mudar seu projeto para melhor!</span><span>Um designer experiente, pode mudar seu projeto para melhor!</span><span>Um designer experiente, pode mudar seu projeto para melhor!</span><span>Um designer experiente, pode mudar seu projeto para melhor!</span><span>Um designer experiente, pode mudar seu projeto para melhor!</span><span>Um designer experiente, pode mudar seu projeto para melhor!</span><span>Um designer experiente, pode mudar seu projeto para melhor!</span></div></div></div>
+<section class="cat hot" id="stream"><div class="w">
+<div class="head"><span class="hotb">★ Mais vendido</span><h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5M19.1 4.9C23 8.8 23 15.1 19.1 19"/><circle cx="12" cy="12" r="2"/></svg>Stream <b>Pack</b></h2><p>Suas lives mais profissionais. Um kit completo com banner, telas de início, pausa e fim, overlay com webcam e chat e ícone, tudo combinando com a sua identidade.</p></div>
+<h3 class="proj">Projeto <b>Fatizera</b></h3>
+<div class="sp1"><button class="it " type="button"><img decoding="async" loading="lazy" src="img/stream2-banner.webp" width="2000" height="800" alt="Banner de Twitch Fatizera"></button>
+</div>
+<div class="sp3">
+<button class="it " type="button"><img decoding="async" loading="lazy" src="img/sm/stream2-inicio.jpg" data-full="img/stream2-inicio.webp" width="1920" height="1080" alt="Tela A live vai começar Fatizera"></button>
+<button class="it " type="button"><img decoding="async" loading="lazy" src="img/sm/stream2-pausada.jpg" data-full="img/stream2-pausada.webp" width="1920" height="1080" alt="Tela Voltamos já, aguarde"></button>
+<button class="it " type="button"><img decoding="async" loading="lazy" src="img/sm/stream2-fim.jpg" data-full="img/stream2-fim.webp" width="1920" height="1080" alt="Tela A live terminou Fatizera"></button>
+</div>
+<div class="spx">
+<button class="it w1" type="button"><img decoding="async" loading="lazy" src="img/stream2-overlay.webp" width="1920" height="1080" alt="Overlay com webcam e chat Fatizera"></button>
+<button class="it w3" type="button"><img decoding="async" loading="lazy" src="img/sm/stream2-icon.jpg" data-full="img/stream2-icon.webp" width="2000" height="2000" alt="Ícone de perfil Fatizera"></button>
+</div>
+<h3 class="proj">Projeto <b>Zizika</b></h3>
+<div class="sp1"><button class="it " type="button"><img decoding="async" loading="lazy" src="img/stream3-banner.webp" width="2000" height="800" alt="Banner de Twitch Zizika00"></button>
+</div>
+<div class="sp3">
+<button class="it " type="button"><img decoding="async" loading="lazy" src="img/sm/stream3-inicio.jpg" data-full="img/stream3-inicio.webp" width="2000" height="1125" alt="Tela A live vai começar Zizika"></button>
+<button class="it " type="button"><img decoding="async" loading="lazy" src="img/sm/stream3-pausada.jpg" data-full="img/stream3-pausada.webp" width="2000" height="1125" alt="Tela Voltamos em instantes Zizika"></button>
+<button class="it " type="button"><img decoding="async" loading="lazy" src="img/sm/stream3-fim.jpg" data-full="img/stream3-fim.webp" width="2000" height="1125" alt="Tela Obrigado por assistir Zizika"></button>
+</div>
+<div class="spx">
+<button class="it w1" type="button"><img decoding="async" loading="lazy" src="img/stream3-overlay.webp" width="2000" height="1125" alt="Overlay com webcam Zizika00"></button>
+<button class="it w3" type="button"><img decoding="async" loading="lazy" src="img/sm/stream3-icon.jpg" data-full="img/stream3-icon.webp" width="2000" height="2000" alt="Ícone de perfil Zizika"></button>
+</div>
+<h3 class="proj">Projeto <b>Duduzin</b></h3>
+<div class="sp1"><button class="it " type="button"><img decoding="async" loading="lazy" src="img/stream4-banner.webp" width="2000" height="800" alt="Banner de Twitch Duduzin27"></button>
+</div>
+<div class="sp3">
+<button class="it " type="button"><img decoding="async" loading="lazy" src="img/sm/stream4-inicio.jpg" data-full="img/stream4-inicio.webp" width="1920" height="1080" alt="Tela A live vai começar Duduzin"></button>
+<button class="it " type="button"><img decoding="async" loading="lazy" src="img/sm/stream4-pausada.jpg" data-full="img/stream4-pausada.webp" width="1920" height="1080" alt="Tela Voltamos em instantes Duduzin"></button>
+<button class="it " type="button"><img decoding="async" loading="lazy" src="img/sm/stream4-fim.jpg" data-full="img/stream4-fim.webp" width="1920" height="1080" alt="Tela Obrigado por assistir Duduzin"></button>
+</div>
+<div class="spx">
+<button class="it w1" type="button"><img decoding="async" loading="lazy" src="img/stream4-overlay.webp" width="1920" height="1080" alt="Overlay com webcam Duduzin27"></button>
+<button class="it w3" type="button"><img decoding="async" loading="lazy" src="img/sm/stream4-icon.jpg" data-full="img/stream4-icon.webp" width="2000" height="2000" alt="Ícone de perfil Duduzin"></button>
+</div>
+</div></section>
 <section class="cat" id="banners"><div class="w">
 <div class="head"><h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg>Banners <b>YouTube</b></h2><p>A capa é a primeira coisa que o visitante vê no seu canal. Um banner profissional passa confiança e faz a pessoa querer se inscrever.</p></div>
 <div class="fx half">
@@ -285,33 +328,6 @@ html{scroll-behavior:auto}
 <button class="it l t" type="button"><img decoding="async" loading="lazy" src="img/logo-arena.webp" width="900" height="839" alt="Logo Arena Pé na Areia"></button>
 <button class="it l t" type="button"><img decoding="async" loading="lazy" src="img/logo-wms.webp" width="900" height="869" alt="Logo WMS Elétrica"></button>
 <button class="it l t" type="button"><img decoding="async" loading="lazy" src="img/logo-vertec.webp" width="900" height="518" alt="Logo Verttec, soluções em alturas e resgates técnicos"></button>
-</div>
-</div></section>
-<section class="cat" id="stream"><div class="w">
-<div class="head"><h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5M19.1 4.9C23 8.8 23 15.1 19.1 19"/><circle cx="12" cy="12" r="2"/></svg>Stream <b>Pack</b></h2><p>Suas lives mais profissionais. Um kit completo com banner, telas de início, pausa e fim, overlay com webcam e chat e ícone, tudo combinando com a sua identidade.</p></div>
-<h3 class="proj">Projeto <b>Fatizera</b></h3>
-<div class="sp1"><button class="it " type="button"><img decoding="async" loading="lazy" src="img/stream2-banner.webp" width="2000" height="800" alt="Banner de Twitch Fatizera"></button>
-</div>
-<div class="sp3">
-<button class="it " type="button"><img decoding="async" loading="lazy" src="img/sm/stream2-inicio.jpg" data-full="img/stream2-inicio.webp" width="1920" height="1080" alt="Tela A live vai começar Fatizera"></button>
-<button class="it " type="button"><img decoding="async" loading="lazy" src="img/sm/stream2-pausada.jpg" data-full="img/stream2-pausada.webp" width="1920" height="1080" alt="Tela Voltamos já, aguarde"></button>
-<button class="it " type="button"><img decoding="async" loading="lazy" src="img/sm/stream2-fim.jpg" data-full="img/stream2-fim.webp" width="1920" height="1080" alt="Tela A live terminou Fatizera"></button>
-</div>
-<div class="spx">
-<button class="it w1" type="button"><img decoding="async" loading="lazy" src="img/stream2-overlay.webp" width="1920" height="1080" alt="Overlay com webcam e chat Fatizera"></button>
-<button class="it w3" type="button"><img decoding="async" loading="lazy" src="img/sm/stream2-icon.jpg" data-full="img/stream2-icon.webp" width="2000" height="2000" alt="Ícone de perfil Fatizera"></button>
-</div>
-<h3 class="proj">Projeto <b>Zizika</b></h3>
-<div class="sp1"><button class="it " type="button"><img decoding="async" loading="lazy" src="img/stream3-banner.webp" width="2000" height="800" alt="Banner de Twitch Zizika00"></button>
-</div>
-<div class="sp3">
-<button class="it " type="button"><img decoding="async" loading="lazy" src="img/sm/stream3-inicio.jpg" data-full="img/stream3-inicio.webp" width="2000" height="1125" alt="Tela A live vai começar Zizika"></button>
-<button class="it " type="button"><img decoding="async" loading="lazy" src="img/sm/stream3-pausada.jpg" data-full="img/stream3-pausada.webp" width="2000" height="1125" alt="Tela Voltamos em instantes Zizika"></button>
-<button class="it " type="button"><img decoding="async" loading="lazy" src="img/sm/stream3-fim.jpg" data-full="img/stream3-fim.webp" width="2000" height="1125" alt="Tela Obrigado por assistir Zizika"></button>
-</div>
-<div class="spx">
-<button class="it w1" type="button"><img decoding="async" loading="lazy" src="img/stream3-overlay.webp" width="2000" height="1125" alt="Overlay com webcam Zizika00"></button>
-<button class="it w3" type="button"><img decoding="async" loading="lazy" src="img/sm/stream3-icon.jpg" data-full="img/stream3-icon.webp" width="2000" height="2000" alt="Ícone de perfil Zizika"></button>
 </div>
 </div></section>
 <section class="cat" id="instagram"><div class="w">
