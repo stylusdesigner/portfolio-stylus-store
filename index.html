@@ -553,14 +553,21 @@ const L=[
 ["Arena Pé na Areia","uma Logo","logos"]
 ];
 const n=document.getElementById("ntf"),tx=n.querySelector("span");
-let i=Math.floor(Math.random()*L.length),t,off=false;
+// ordem embaralhada a cada carregamento
+for(let k=L.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[L[k],L[j]]=[L[j],L[k]]}
+const rnd=(a,b)=>a+Math.random()*(b-a);
+let i=0,t,off=false;
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function show(){if(off||!document.getElementById("lb").hidden)return;const[c,p,s]=L[i];i=(i+1)%L.length;
-n.href="#"+s;tx.innerHTML="<b>"+esc(c)+"</b> adquiriu "+esc(p)+"<small>Cliente Stylus Store</small>";
-n.classList.add("on");clearTimeout(t);t=setTimeout(()=>n.classList.remove("on"),5000)}
-n.querySelector(".nx").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();off=true;n.classList.remove("on")});
-n.addEventListener("click",()=>n.classList.remove("on"));
-setTimeout(()=>{show();setInterval(show,10000)},6000);
+// tempos sorteados: aparece após 3–9 s, fica 4–7 s, próxima em 6–14 s
+function next(ms){clearTimeout(t);t=setTimeout(show,ms)}
+function hide(){n.classList.remove("on");if(!off)next(rnd(6000,14000))}
+function show(){if(off)return;if(!document.getElementById("lb").hidden)return next(3000);
+const[c,p,s]=L[i];i=(i+1)%L.length;
+n.href="#"+s;tx.innerHTML="<b>"+esc(c)+"</b> adquiriu "+esc(p)+"<small>Pagou via Pix</small>";
+n.classList.add("on");clearTimeout(t);t=setTimeout(hide,rnd(4000,7000))}
+n.querySelector(".nx").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();off=true;clearTimeout(t);n.classList.remove("on")});
+n.addEventListener("click",()=>{if(!off)hide()});
+next(rnd(3000,9000));
 })()</script>
 </body>
 </html>
