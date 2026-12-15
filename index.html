@@ -516,7 +516,7 @@ bs.forEach(b=>io.observe(b))})()</script>
 .ntf{position:fixed;left:20px;bottom:20px;z-index:40;display:flex;align-items:center;gap:12px;max-width:min(340px,calc(100vw - 40px));padding:10px 38px 10px 10px;background:rgba(15,10,11,.94);border:1px solid var(--rline);border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.55),0 0 24px rgba(255,26,26,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--text);text-decoration:none;font-size:12px;line-height:1.35;opacity:0;transform:translateY(24px);pointer-events:none;transition:opacity .45s,transform .45s}
 .ntf.on{opacity:1;transform:none;pointer-events:auto}
 .ntf .ni{width:46px;height:46px;flex:none;display:grid;place-items:center;border-radius:12px;background:var(--grad);box-shadow:0 6px 18px rgba(255,26,26,.4),inset 0 1px 0 rgba(255,255,255,.25)}
-.ntf .ni svg{width:24px;height:24px}
+.ntf .ni{color:#fff}.ntf .ni svg{width:24px;height:24px;margin:0;flex:none;vertical-align:0}
 .ntf b{color:var(--red)}
 .ntf small{display:block;margin-top:3px;color:var(--mute);font-size:10px;letter-spacing:.04em}
 .ntf .nx{position:absolute;top:6px;right:8px;width:24px;height:24px;border:0;background:none;color:var(--mute);font-size:18px;line-height:1;cursor:pointer}
@@ -552,7 +552,9 @@ const L=[
 ["Gelago","a Estruturação de Instagram","instagram"],
 ["Arena Pé na Areia","uma Logo","logos"]
 ];
-const n=document.getElementById("ntf"),tx=n.querySelector("span");
+const n=document.getElementById("ntf"),tx=n.querySelector("span"),ni=n.querySelector(".ni"),bag=ni.innerHTML;
+// ícone de cada categoria = o mesmo ícone do título da seção
+const ico=s=>{const v=document.querySelector("#"+s+" h2 svg");return v?v.outerHTML:bag};
 // ordem embaralhada a cada carregamento
 for(let k=L.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[L[k],L[j]]=[L[j],L[k]]}
 const rnd=(a,b)=>a+Math.random()*(b-a);
@@ -563,7 +565,7 @@ function next(ms){clearTimeout(t);t=setTimeout(show,ms)}
 function hide(){n.classList.remove("on");if(!off)next(rnd(6000,14000))}
 function show(){if(off)return;if(!document.getElementById("lb").hidden)return next(3000);
 const[c,p,s]=L[i];i=(i+1)%L.length;
-n.href="#"+s;tx.innerHTML="<b>"+esc(c)+"</b> adquiriu "+esc(p)+"<small>Pagou via Pix</small>";
+n.href="#"+s;ni.innerHTML=ico(s);tx.innerHTML="<b>"+esc(c)+"</b> adquiriu "+esc(p)+"<small>Pagou via Pix</small>";
 n.classList.add("on");clearTimeout(t);t=setTimeout(hide,rnd(4000,7000))}
 n.querySelector(".nx").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();off=true;clearTimeout(t);n.classList.remove("on")});
 n.addEventListener("click",()=>{if(!off)hide()});
