@@ -515,7 +515,8 @@ bs.forEach(b=>io.observe(b))})()</script>
 /* ===== notificação de clientes reais ===== */
 .ntf{position:fixed;left:20px;bottom:20px;z-index:40;display:flex;align-items:center;gap:12px;max-width:min(340px,calc(100vw - 40px));padding:10px 38px 10px 10px;background:rgba(15,10,11,.94);border:1px solid var(--rline);border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.55),0 0 24px rgba(255,26,26,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--text);text-decoration:none;font-size:12px;line-height:1.35;opacity:0;transform:translateY(24px);pointer-events:none;transition:opacity .45s,transform .45s}
 .ntf.on{opacity:1;transform:none;pointer-events:auto}
-.ntf img{width:52px;height:52px;flex:none;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.ntf .ni{width:46px;height:46px;flex:none;display:grid;place-items:center;border-radius:12px;background:var(--grad);box-shadow:0 6px 18px rgba(255,26,26,.4),inset 0 1px 0 rgba(255,255,255,.25)}
+.ntf .ni svg{width:24px;height:24px}
 .ntf b{color:var(--red)}
 .ntf small{display:block;margin-top:3px;color:var(--mute);font-size:10px;letter-spacing:.04em}
 .ntf .nx{position:absolute;top:6px;right:8px;width:24px;height:24px;border:0;background:none;color:var(--mute);font-size:18px;line-height:1;cursor:pointer}
@@ -523,39 +524,39 @@ bs.forEach(b=>io.observe(b))})()</script>
 @media (max-width:600px){.ntf{left:12px;bottom:12px;max-width:calc(100vw - 24px)}}
 @media (prefers-reduced-motion:reduce){.ntf{transition:opacity .2s;transform:none}}
 </style>
-<a class="ntf" id="ntf" href="#" aria-live="polite"><img alt="" decoding="async"><span></span><button class="nx" type="button" aria-label="Fechar notificações">×</button></a>
+<a class="ntf" id="ntf" href="#" aria-live="polite"><i class="ni" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></i><span></span><button class="nx" type="button" aria-label="Fechar notificações">×</button></a>
 <script>(()=>{
-// Somente clientes reais do portfólio: [cliente, produto, seção, miniatura]
+// Somente clientes reais do portfólio: [cliente, produto, seção]
 const L=[
-["Fatizera","um Stream Pack","stream","img/sm/stream2-icon.jpg"],
-["Cherry","um Banner YouTube","banners","img/sm/banner-cherry.jpg"],
-["CHAMPX","Posts para Instagram","posts","img/sm/post-champx-1.jpg"],
-["Expresso Inocência-MS","um Escudo de Time","escudos","img/escudo-expresso.webp"],
-["Zizika00","um Stream Pack","stream","img/sm/stream3-icon.jpg"],
-["LeonaNET Gameplays","um Banner YouTube","banners","img/sm/banner-leonanet.jpg"],
-["DG Barbearia","um Flyer","posts","img/sm/post-barbearia.jpg"],
-["CineRei","uma Logo com mascote","logos","img/logo-cinerei.webp"],
-["Cocota Revela","uma Logo e-sports","esports","img/logo-cocota.webp"],
-["Jarbas Construção","a Estruturação de Instagram","instagram","img/insta-jarbas-2.webp"],
-["Erickson Plays","um Banner YouTube","banners","img/sm/banner-erickson.jpg"],
-["Duduzin27","um Stream Pack","stream","img/sm/stream4-icon.jpg"],
-["Setti F.C","um Escudo de Time","escudos","img/escudo-setti.png"],
-["Neto Thai","um Flyer de evento","posts","img/sm/post-netothai.jpg"],
-["WMS Elétrica","uma Logo","logos","img/logo-wms.webp"],
-["CaioTech Repair","a Estruturação de Instagram","instagram","img/insta-caiotech-2.webp"],
-["Alex Games","um Banner YouTube","banners","img/banner-alexgames.webp"],
-["XD Roleplay","uma Logo e-sports","esports","img/logo-xd.webp"],
-["Verttec","uma Logo","logos","img/logo-vertec.webp"],
-["Conquista","um Escudo de Time","escudos","img/escudo-conquista.webp"],
-["Fellipinn","um Banner YouTube","banners","img/banner-fellipinn.webp"],
-["Gelago","a Estruturação de Instagram","instagram","img/insta-gelago-2.webp"],
-["Arena Pé na Areia","uma Logo","logos","img/logo-arena.webp"]
+["Fatizera","um Stream Pack","stream"],
+["Cherry","um Banner YouTube","banners"],
+["CHAMPX","Posts para Instagram","posts"],
+["Expresso Inocência-MS","um Escudo de Time","escudos"],
+["Zizika00","um Stream Pack","stream"],
+["LeonaNET Gameplays","um Banner YouTube","banners"],
+["DG Barbearia","um Flyer","posts"],
+["CineRei","uma Logo com mascote","logos"],
+["Cocota Revela","uma Logo e-sports","esports"],
+["Jarbas Construção","a Estruturação de Instagram","instagram"],
+["Erickson Plays","um Banner YouTube","banners"],
+["Duduzin27","um Stream Pack","stream"],
+["Setti F.C","um Escudo de Time","escudos"],
+["Neto Thai","um Flyer de evento","posts"],
+["WMS Elétrica","uma Logo","logos"],
+["CaioTech Repair","a Estruturação de Instagram","instagram"],
+["Alex Games","um Banner YouTube","banners"],
+["XD Roleplay","uma Logo e-sports","esports"],
+["Verttec","uma Logo","logos"],
+["Conquista","um Escudo de Time","escudos"],
+["Fellipinn","um Banner YouTube","banners"],
+["Gelago","a Estruturação de Instagram","instagram"],
+["Arena Pé na Areia","uma Logo","logos"]
 ];
-const n=document.getElementById("ntf"),im=n.querySelector("img"),tx=n.querySelector("span");
+const n=document.getElementById("ntf"),tx=n.querySelector("span");
 let i=Math.floor(Math.random()*L.length),t,off=false;
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function show(){if(off||!document.getElementById("lb").hidden)return;const[c,p,s,src]=L[i];i=(i+1)%L.length;
-im.src=src;n.href="#"+s;tx.innerHTML="<b>"+esc(c)+"</b> adquiriu "+esc(p)+"<small>Cliente Stylus Store</small>";
+function show(){if(off||!document.getElementById("lb").hidden)return;const[c,p,s]=L[i];i=(i+1)%L.length;
+n.href="#"+s;tx.innerHTML="<b>"+esc(c)+"</b> adquiriu "+esc(p)+"<small>Cliente Stylus Store</small>";
 n.classList.add("on");clearTimeout(t);t=setTimeout(()=>n.classList.remove("on"),5000)}
 n.querySelector(".nx").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();off=true;n.classList.remove("on")});
 n.addEventListener("click",()=>n.classList.remove("on"));
